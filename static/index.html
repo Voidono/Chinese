@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f6f8fb" />
+  <meta name="description" content="My Chinese Tutor — Gia sư đại học AI, hiểu giáo trình cùng bạn." />
+  <title>My Chinese Tutor · Learn with confidence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+<div id="app">
+  <div id="auth-root"></div>
+  <div class="layout" id="layout" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">文<span>✦</span></div><div><strong>My Chinese Tutor</strong><small>STUDY STUDIO</small></div></div>
+      <div class="side-category">KHÔNG GIAN HỌC TẬP</div>
+      <nav id="sidebar-nav" aria-label="Menu chính"></nav>
+      <div class="side-bottom"><div class="side-help"><div class="spark">✦</div><strong>Học theo nhịp của bạn</strong><p>Từng khái niệm nhỏ, giải thích rõ ràng, không bỏ qua bước nền tảng.</p></div><div id="sidebar-user"></div></div>
+    </aside>
+    <div class="sidebar-cover" id="sidebar-cover" hidden></div>
+    <div class="workarea">
+      <header class="topbar">
+        <div class="topbar-left"><button class="icon-btn mobile-menu" id="menu-button" aria-label="Mở menu">☰</button><span id="breadcrumb">Không gian của tôi</span></div>
+        <div class="topbar-right"><span class="api-indicator" id="ai-indicator"></span><button class="avatar" id="profile-button" aria-label="Cài đặt tài khoản">S</button></div>
+      </header>
+      <main id="main" tabindex="-1"></main>
+    </div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="busy" class="busy" hidden><div class="busy-panel"><div class="spinner"></div><strong id="busy-title">Đang xử lý…</strong><small id="busy-subtitle">Bạn vẫn có thể học với các bài học đã tạo</small></div></div>
+<script src="/static/hsk.js" defer></script>
+<script src="/static/app.js" defer></script>
+</body>
+</html>
