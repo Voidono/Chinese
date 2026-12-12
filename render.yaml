@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: my-chinese-tutor
+    runtime: docker
+    # Note: Persistent disks require at least the 'starter' plan on Render.
+    # For temporary testing on 'free', change plan to 'free' and remove the 'disk' block.
+    plan: starter
+    disk:
+      name: tutor-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: DATA_DIR
+        value: /data
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: OCR_LANG
+        value: chi_sim+eng+vie
+      - key: OPENAI_MODEL
+        value: gpt-4.1-mini
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: OPENAI_API_KEY
+        sync: false

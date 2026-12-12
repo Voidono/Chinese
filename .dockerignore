@@ -1,0 +1,10 @@
+.venv
+.git
+.env
+data
+__pycache__
+*.pyc
+.pytest_cache
+My_Chinese_Tutor_HSK1_to_4_Windows
+My_Chinese_Tutor_HSK1_to_4_Windows.zip
+tests
