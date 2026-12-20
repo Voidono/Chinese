@@ -1,0 +1,1087 @@
+[
+  {
+    "slug": "kanwang-canguan-fangwen",
+    "position": 1,
+    "title": "看望 – 参观 – 访问",
+    "pinyin_summary": "kànwàng · cānguān · fǎngwèn",
+    "meaning_summary": "Thăm hỏi · Tham quan · Thăm chính thức",
+    "hsk_level": "HSK 3–4",
+    "focus_tag": "Đối tượng & mục đích giao tiếp",
+    "overview_note": "Cả ba từ đều dịch là 'thăm', nhưng lựa chọn phụ thuộc vào đối tượng (người thân/bệnh nhân, địa điểm hay quốc gia/tổ chức) và mục đích chuyến đi.",
+    "provenance": "Học liệu mẫu MVP · My Chinese Tutor (biên soạn từ tài liệu nhóm; chưa gắn nhãn chuyên gia kiểm duyệt độc lập).",
+    "words": [
+      {
+        "hanzi": "看望",
+        "pinyin": "kànwàng",
+        "meaning_vi": "Thăm hỏi, đến thăm với sự quan tâm",
+        "pos": "Động từ",
+        "nuance": "Ấm áp, thân mật, thể hiện tình cảm, sự quan tâm hoặc động viên cá nhân.",
+        "target_scope": "Người thân, bạn bè, thầy cô, người bệnh, người lớn tuổi.",
+        "structure_collocations": "看望 + người (看望病人、看望父母、看望生病的老师、去医院看望他).",
+        "example_zh": "周末我去医院看望病人。",
+        "example_pinyin": "Zhōumò wǒ qù yīyuàn kànwàng bìngrén.",
+        "example_vi": "Cuối tuần tôi đến bệnh viện thăm bệnh nhân.",
+        "inappropriate_cases": "Không dùng cho địa điểm hay cơ sở (không nói *看望博物馆, *看望工厂) hoặc chuyến thăm ngoại giao cấp quốc gia."
+      },
+      {
+        "hanzi": "参观",
+        "pinyin": "cānguān",
+        "meaning_vi": "Tham quan, quan sát trực tiếp để tìm hiểu",
+        "pos": "Động từ",
+        "nuance": "Khách quan, mang tính học hỏi, quan sát thực địa quy trình hoặc hiện vật.",
+        "target_scope": "Địa điểm, bảo tàng, nhà máy, trường học, triển lãm, phòng thí nghiệm.",
+        "structure_collocations": "参观 + địa điểm/cơ sở (参观博物馆、参观汽车工厂、参观学校).",
+        "example_zh": "我们明天去参观博物馆。",
+        "example_pinyin": "Wǒmen míngtiān qù cānguān bówùguǎn.",
+        "example_vi": "Ngày mai chúng tôi đi tham quan bảo tàng.",
+        "inappropriate_cases": "Không dùng để chỉ việc thăm hỏi cá nhân hoặc người bệnh (không nói *参观生病的朋友)."
+      },
+      {
+        "hanzi": "访问",
+        "pinyin": "fǎngwèn",
+        "meaning_vi": "Thăm/viếng thăm mang tính giao lưu hoặc chính thức",
+        "pos": "Động từ / Danh từ",
+        "nuance": "Trang trọng, ngoại giao, công tác, tiếp xúc và trao đổi chính thức.",
+        "target_scope": "Quốc gia, tổ chức, cơ quan, nhân vật quan trọng hoặc đối tác.",
+        "structure_collocations": "正式访问 + quốc gia/tổ chức (访问中国、正式访问越南、访问法国总统).",
+        "example_zh": "代表团今年访问中国。",
+        "example_pinyin": "Dàibiǎotuán jīnnián fǎngwèn Zhōngguó.",
+        "example_vi": "Đoàn đại biểu năm nay thăm chính thức Trung Quốc.",
+        "inappropriate_cases": "Quá trang trọng, không tự nhiên khi nói về việc thăm hỏi người thân hoặc bạn bè bị ốm (không nói *访问生病的朋友)."
+      }
+    ],
+    "diagnostic": {
+      "id": "g1_diag",
+      "prompt": "朋友生病住院了，我打算明天去______他。",
+      "options": ["参观", "看望", "访问"],
+      "preferred_answer": "看望",
+      "accepted_answers": [],
+      "error_type": "Đối tượng & mục đích",
+      "why_correct": "Chọn 看望 vì đối tượng được thăm là người bạn đang nằm viện (他) và mục đích là thăm hỏi, quan tâm, động viên cá nhân.",
+      "distractor_analysis": {
+        "参观": "Không phù hợp: 参观 hướng đến địa điểm hoặc cơ sở cần quan sát tìm hiểu (bảo tàng, nhà máy, trường học), không dùng để thăm hỏi người bệnh.",
+        "看望": "Chính xác: 看望 chuyên dùng khi đến thăm người thân, bạn bè, thầy cô hoặc người bệnh với sự quan tâm tình cảm.",
+        "访问": "Không phù hợp: 访问 mang sắc thái giao lưu, làm việc hoặc chuyến thăm chính thức cấp tổ chức/quốc gia, không hợp với quan hệ bạn bè thăm ốm."
+      }
+    },
+    "context_switching": [
+      {
+        "label": "Thăm hỏi cá nhân",
+        "change_note": "Đối tượng: người bạn bị ốm · Mục đích: quan tâm, động viên",
+        "sentence_before": "朋友生病住院了，我打算明天去______他。",
+        "target_word": "看望",
+        "pinyin": "kànwàng",
+        "sentence_after": "朋友生病住院了，我打算明天去看望他。",
+        "meaning_vi": "Bạn tôi bị ốm phải nằm viện, tôi định ngày mai đến thăm anh ấy.",
+        "reason": "Khi đối tượng là người có quan hệ cá nhân/người bệnh và mục đích là hỏi thăm tình cảm, 看望 là lựa chọn chuẩn xác."
+      },
+      {
+        "label": "Đổi sang địa điểm",
+        "change_note": "Đối tượng đổi thành bảo tàng · Mục đích: quan sát, tìm hiểu",
+        "sentence_before": "我们明天要去______博物馆。",
+        "target_word": "参观",
+        "pinyin": "cānguān",
+        "sentence_after": "我们明天要去参观博物馆。",
+        "meaning_vi": "Ngày mai chúng tôi sẽ đi tham quan bảo tàng.",
+        "reason": "Chỉ cần đổi tân ngữ từ người (他) sang địa điểm (博物馆) với mục đích quan sát tìm hiểu, đáp án chuyển ngay sang 参观."
+      },
+      {
+        "label": "Đổi sang ngoại giao",
+        "change_note": "Chủ thể: đoàn đại biểu · Đối tượng: quốc gia · Mục đích: chính thức",
+        "sentence_before": "代表团正式______越南。",
+        "target_word": "访问",
+        "pinyin": "fǎngwèn",
+        "sentence_after": "代表团正式访问越南。",
+        "meaning_vi": "Đoàn đại biểu thăm chính thức Việt Nam.",
+        "reason": "Khi ngữ cảnh mang tính trang trọng, làm việc hoặc chuyến thăm chính thức giữa hai quốc gia/tổ chức, 访问 trở thành từ phù hợp."
+      }
+    ],
+    "recall_cards": [
+      {
+        "id": "g1_rc1",
+        "category": "Đối tượng: người bệnh",
+        "prompt": "Từ nào dùng khi đến thăm hỏi người bạn đang nằm viện?",
+        "answer": "看望",
+        "pinyin": "kànwàng",
+        "explanation": "看望 nhấn mạnh sự quan tâm, thăm hỏi cá nhân dành cho người thân, bạn bè hoặc người đang ốm.",
+        "example": "看望生病的老师 · Thăm cô/thầy giáo bị ốm."
+      },
+      {
+        "id": "g1_rc2",
+        "category": "Đối tượng: địa điểm",
+        "prompt": "Từ nào dùng khi một đoàn học sinh đến bảo tàng để quan sát hiện vật?",
+        "answer": "参观",
+        "pinyin": "cānguān",
+        "explanation": "参观 dùng cho địa điểm, cơ sở (bảo tàng, nhà máy, trường học) với mục đích quan sát và học hỏi trực tiếp.",
+        "example": "参观博物馆 · Tham quan bảo tàng."
+      },
+      {
+        "id": "g1_rc3",
+        "category": "Mục đích: chính thức",
+        "prompt": "Từ nào thường dùng trong chuyến thăm chính thức giữa hai quốc gia?",
+        "answer": "访问",
+        "pinyin": "fǎngwèn",
+        "explanation": "访问 thể hiện chuyến thăm trang trọng, mang tính ngoại giao, giao lưu hoặc làm việc chính thức.",
+        "example": "正式访问越南 · Thăm chính thức Việt Nam."
+      }
+    ],
+    "challenge_questions": [
+      {
+        "id": "g1_ch1",
+        "kind": "mcq",
+        "kind_label": "Chọn từ phù hợp",
+        "prompt": "朋友生病了，我想去______他。",
+        "options": ["参观", "看望", "访问"],
+        "preferred_answer": "看望",
+        "accepted_answers": [],
+        "error_type": "Đối tượng & mục đích",
+        "explanation": "Đối tượng là người bạn bị bệnh và mục đích là thăm hỏi, động viên nên chọn 看望. Không dùng 参观 (chỉ địa điểm) hay 访问 (ngoại giao/chính thức).",
+        "distractor_analysis": {
+          "参观": "Không hợp với người bệnh; chỉ dùng cho địa điểm/cơ sở.",
+          "看望": "Đúng: thăm hỏi cá nhân người thân, bạn bè bị ốm.",
+          "访问": "Không hợp sắc thái thân mật khi thăm bạn bị ốm."
+        }
+      },
+      {
+        "id": "g1_ch2",
+        "kind": "fill",
+        "kind_label": "Điền từ vào ngữ cảnh mới",
+        "prompt": "我们明天去______博物馆，了解中国历史。",
+        "options": ["看望", "参观", "访问"],
+        "preferred_answer": "参观",
+        "accepted_answers": [],
+        "error_type": "Đối tượng & mục đích",
+        "explanation": "Tân ngữ là 博物馆 (bảo tàng) và mục đích là quan sát, tìm hiểu lịch sử trực tiếp nên 参观 là đáp án chính xác.",
+        "distractor_analysis": {
+          "看望": "Chỉ dùng thăm hỏi người, không dùng với bảo tàng.",
+          "参观": "Đúng: quan sát, tìm hiểu trực tiếp tại bảo tàng.",
+          "访问": "Không phù hợp cho chuyến tham quan học hỏi tại bảo tàng."
+        }
+      },
+      {
+        "id": "g1_ch3",
+        "kind": "context_switch",
+        "kind_label": "Đảo ngữ cảnh",
+        "prompt": "代表团将正式______越南，并与政府官员会谈。",
+        "options": ["看望", "参观", "访问"],
+        "preferred_answer": "访问",
+        "accepted_answers": [],
+        "error_type": "Sắc thái trang trọng",
+        "explanation": "Chủ thể là đoàn đại biểu (代表团), đối tượng là quốc gia (越南) và mục đích là hội đàm ngoại giao với quan chức chính phủ nên dùng 访问.",
+        "distractor_analysis": {
+          "看望": "Quá thân mật, không dùng trong hội đàm cấp quốc gia.",
+          "参观": "Không diễn đạt mục đích hội đàm ngoại giao chính thức.",
+          "访问": "Đúng: chuyến thăm chính thức, ngoại giao giữa các quốc gia."
+        }
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "g1_rv1",
+        "kind": "mcq",
+        "kind_label": "Ôn ngữ cảnh mới",
+        "prompt": "我周末要去医院______生病的老师，给他送水果。",
+        "options": ["参观", "看望", "访问"],
+        "preferred_answer": "看望",
+        "accepted_answers": [],
+        "error_type": "Đối tượng & mục đích",
+        "explanation": "Người được thăm là giáo viên đang ốm; mục đích là hỏi thăm, động viên. 参观 không phù hợp vì bệnh viện/giáo viên không phải đối tượng tham quan; 访问 không thể hiện đúng sắc thái thăm hỏi cá nhân trong câu này.",
+        "distractor_analysis": {
+          "参观": "Bệnh viện/giáo viên bị ốm không phải đối tượng tham quan quan sát.",
+          "看望": "Chính xác: thăm hỏi thầy/cô giáo đang ốm với sự quan tâm.",
+          "访问": "Thiếu sắc thái quan tâm cá nhân, mang tính công tác/chính thức."
+        }
+      },
+      {
+        "id": "g1_rv2",
+        "kind": "fill",
+        "kind_label": "Điền từ ôn tập",
+        "prompt": "学生们正在______汽车工厂，了解生产流程。",
+        "options": ["看望", "参观", "访问"],
+        "preferred_answer": "参观",
+        "accepted_answers": [],
+        "error_type": "Đối tượng & mục đích",
+        "explanation": "Nhà máy ô tô (汽车工厂) là địa điểm được quan sát trực tiếp để tìm hiểu quy trình sản xuất. 看望 dùng với người; 访问 thiên về chuyến thăm, tiếp xúc hoặc làm việc.",
+        "distractor_analysis": {
+          "看望": "看望 chỉ dùng để thăm hỏi người.",
+          "参观": "Chính xác: tham quan nhà máy để tìm hiểu quy trình sản xuất.",
+          "访问": "Không diễn đạt việc quan sát trực tiếp quy trình tại cơ sở."
+        }
+      },
+      {
+        "id": "g1_rv3",
+        "kind": "mcq",
+        "kind_label": "Ôn ngữ cảnh mới",
+        "prompt": "总统将于下周正式______法国，并会见法国总统。",
+        "options": ["看望", "参观", "访问"],
+        "preferred_answer": "访问",
+        "accepted_answers": [],
+        "error_type": "Sắc thái trang trọng",
+        "explanation": "Đây là chuyến thăm chính thức cấp nhà nước. 看望 mang sắc thái thăm hỏi cá nhân; 参观 chỉ phù hợp nếu trọng tâm là đi tham quan một địa điểm cụ thể.",
+        "distractor_analysis": {
+          "看望": "Không dùng cho chuyến thăm chính thức cấp nguyên thủ.",
+          "参观": "Không thể hiện hoạt động gặp gỡ ngoại giao cấp nhà nước.",
+          "访问": "Chính xác: chuyến thăm chính thức giữa hai quốc gia."
+        }
+      }
+    ]
+  },
+  {
+    "slug": "bangmang-bangzhu",
+    "position": 2,
+    "title": "帮忙 – 帮助",
+    "pinyin_summary": "bāngmáng · bāngzhù",
+    "meaning_summary": "Giúp một tay · Giúp đỡ / Hỗ trợ",
+    "hsk_level": "HSK 3",
+    "focus_tag": "Từ loại & cấu trúc cú pháp",
+    "overview_note": "Hai từ cùng mang nghĩa 'giúp đỡ', nhưng 帮忙 là động từ ly hợp (không trực tiếp nhận tân ngữ người phía sau), còn 帮助 vừa là động từ nhận tân ngữ trực tiếp vừa là danh từ.",
+    "provenance": "Học liệu mẫu MVP · My Chinese Tutor (biên soạn từ tài liệu nhóm; chưa gắn nhãn chuyên gia kiểm duyệt độc lập).",
+    "words": [
+      {
+        "hanzi": "帮忙",
+        "pinyin": "bāngmáng",
+        "meaning_vi": "Giúp một tay, giúp xử lý một việc cụ thể",
+        "pos": "Động từ ly hợp",
+        "nuance": "Gần gũi, khẩu ngữ, nhấn mạnh hành động ra tay phụ giúp một việc trước mắt.",
+        "target_scope": "Tình huống sinh hoạt, công việc cụ thể cần người phụ giúp; có thể tách thành 帮 + lượng/đại từ + 忙.",
+        "structure_collocations": "帮个忙、帮忙、请人帮忙、帮我的忙、帮他一个忙.",
+        "example_zh": "你能帮个忙吗？",
+        "example_pinyin": "Nǐ néng bāng ge máng ma?",
+        "example_vi": "Bạn có thể giúp tôi một tay không?",
+        "inappropriate_cases": "Không trực tiếp mang tân ngữ chỉ người theo cấu trúc *帮忙某人 (không nói *帮忙我们学习汉语) và không dùng làm danh từ sau 提供 (*提供帮忙 là không chuẩn)."
+      },
+      {
+        "hanzi": "帮助",
+        "pinyin": "bāngzhù",
+        "meaning_vi": "Giúp đỡ, hỗ trợ; sự giúp đỡ",
+        "pos": "Động từ / Danh từ",
+        "nuance": "Trang trọng hoặc trung tính hơn, bao quát cả hỗ trợ tinh thần, học tập, tài chính hay xã hội.",
+        "target_scope": "Học tập, công tác, hỗ trợ chính thức cho cá nhân hoặc cộng đồng; dùng được như danh từ.",
+        "structure_collocations": "帮助某人、帮助某人做某事、提供帮助、谢谢你的帮助.",
+        "example_zh": "老师帮助我学习。 / 谢谢你的帮助。",
+        "example_pinyin": "Lǎoshī bāngzhù wǒ xuéxí. / Xièxie nǐ de bāngzhù.",
+        "example_vi": "Thầy/cô giúp tôi học tập. / Cảm ơn sự giúp đỡ của bạn.",
+        "inappropriate_cases": "Không tách thành động từ ly hợp như *帮个助 hay *帮我的助."
+      }
+    ],
+    "diagnostic": {
+      "id": "g2_diag",
+      "prompt": "老师经常______我们学习汉语，帮助我们纠正发音。",
+      "options": ["帮忙", "帮助"],
+      "preferred_answer": "帮助",
+      "accepted_answers": [],
+      "error_type": "Cấu trúc cú pháp",
+      "why_correct": "Chọn 帮助 vì động từ trực tiếp chi phối tân ngữ chỉ người 我们 và cụm chỉ hoạt động 学习汉语 theo cấu trúc 帮助某人做某事.",
+      "distractor_analysis": {
+        "帮忙": "Không phù hợp: 帮忙 là động từ ly hợp, không kết hợp trực tiếp với tân ngữ người phía sau theo cấu trúc *帮忙我们.",
+        "帮助": "Chính xác: 帮助 có thể trực tiếp đi với tân ngữ chỉ người 我们 (帮助我们学习汉语)."
+      }
+    },
+    "context_switching": [
+      {
+        "label": "Có tân ngữ người",
+        "change_note": "Cấu trúc: Động từ + 我们 (tân ngữ trực tiếp) + hoạt động",
+        "sentence_before": "老师经常______我们学习汉语。",
+        "target_word": "帮助",
+        "pinyin": "bāngzhù",
+        "sentence_after": "老师经常帮助我们学习汉语。",
+        "meaning_vi": "Giáo viên thường xuyên giúp chúng tôi học tiếng Trung.",
+        "reason": "Khi động từ cần mang trực tiếp tân ngữ chỉ người (我们), bắt buộc dùng 帮助."
+      },
+      {
+        "label": "Động từ đứng độc lập",
+        "change_note": "Không có tân ngữ người ngay sau · Nghĩa 'giúp một tay'",
+        "sentence_before": "我搬不动这个箱子，你能来______吗？",
+        "target_word": "帮忙",
+        "pinyin": "bāngmáng",
+        "sentence_after": "我搬不动这个箱子，你能来帮忙吗？",
+        "meaning_vi": "Tôi khiêng không nổi cái thùng này, bạn đến giúp một tay được không?",
+        "reason": "Đứng độc lập không có tân ngữ người phía sau để diễn tả việc đến phụ một tay, 帮忙 là lựa chọn tự nhiên nhất."
+      },
+      {
+        "label": "Vị trí danh từ",
+        "change_note": "Cụm 提供 + Danh từ (sự hỗ trợ)",
+        "sentence_before": "学校为经济困难的学生提供______。",
+        "target_word": "帮助",
+        "pinyin": "bāngzhù",
+        "sentence_after": "学校为经济困难的学生提供帮助。",
+        "meaning_vi": "Nhà trường cung cấp sự hỗ trợ cho sinh viên có hoàn cảnh khó khăn.",
+        "reason": "Trong vị trí danh từ sau động từ 提供, chỉ 帮助 dùng tự nhiên và chuẩn xác."
+      }
+    ],
+    "recall_cards": [
+      {
+        "id": "g2_rc1",
+        "category": "Cấu trúc động từ ly hợp",
+        "prompt": "Từ nào là động từ ly hợp, thường xuất hiện trong cấu trúc 帮个……？",
+        "answer": "帮忙（忙）",
+        "pinyin": "bāngmáng (máng)",
+        "explanation": "帮忙 là động từ ly hợp nên lượng từ 个 được chen vào giữa: 帮个忙 (không nói *帮个助).",
+        "example": "你能帮个忙吗？ · Bạn giúp tôi một tay nhé?"
+      },
+      {
+        "id": "g2_rc2",
+        "category": "Tân ngữ trực tiếp",
+        "prompt": "Từ nào có thể trực tiếp kết hợp với tân ngữ chỉ người trong cấu trúc 帮助某人？",
+        "answer": "帮助",
+        "pinyin": "bāngzhù",
+        "explanation": "帮助 nhận tân ngữ trực tiếp (帮助我们、帮助学生). 帮忙 không cho phép *帮忙某人.",
+        "example": "帮助朋友解决困难 · Giúp bạn giải quyết khó khăn."
+      },
+      {
+        "id": "g2_rc3",
+        "category": "Chức năng danh từ",
+        "prompt": "Trong cụm 谢谢你的帮助, từ nào được dùng như danh từ mang nghĩa “sự giúp đỡ”？",
+        "answer": "帮助",
+        "pinyin": "bāngzhù",
+        "explanation": "帮助 vừa là động từ vừa là danh từ (谢谢你的帮助、提供帮助).",
+        "example": "提供帮助 · Cung cấp sự giúp đỡ."
+      }
+    ],
+    "challenge_questions": [
+      {
+        "id": "g2_ch1",
+        "kind": "mcq",
+        "kind_label": "Chọn từ phù hợp",
+        "prompt": "志愿者耐心______老人使用智能手机。",
+        "options": ["帮忙", "帮助"],
+        "preferred_answer": "帮助",
+        "accepted_answers": [],
+        "error_type": "Cấu trúc cú pháp",
+        "explanation": "Ngay sau chỗ trống là tân ngữ chỉ người 老人 và động từ 使用智能手机, nên cần 帮助. Không dùng *帮忙老人.",
+        "distractor_analysis": {
+          "帮忙": "帮忙 là động từ ly hợp, không mang trực tiếp tân ngữ 老人.",
+          "帮助": "Chính xác: 帮助 + 老人 + 使用智能手机 đúng cấu trúc chuẩn."
+        }
+      },
+      {
+        "id": "g2_ch2",
+        "kind": "fill",
+        "kind_label": "Điền từ vào ngữ cảnh mới",
+        "prompt": "我搬不动这个箱子，你能来______吗？",
+        "options": ["帮忙", "帮助"],
+        "preferred_answer": "帮忙",
+        "accepted_answers": [],
+        "error_type": "Cấu trúc cú pháp",
+        "explanation": "Động từ đứng độc lập không có tân ngữ người phía sau với nghĩa 'đến giúp một tay', nên 帮忙 là lựa chọn tự nhiên.",
+        "distractor_analysis": {
+          "帮忙": "Chính xác: đứng độc lập chỉ hành động phụ giúp một việc cụ thể.",
+          "帮助": "Nếu dùng 帮助 trong câu này thường cần bổ sung tân ngữ như 你能帮助我搬这个箱子吗？"
+        }
+      },
+      {
+        "id": "g2_ch3",
+        "kind": "context_switch",
+        "kind_label": "Đảo ngữ cảnh",
+        "prompt": "学校为经济困难的学生提供______。",
+        "options": ["帮忙", "帮助"],
+        "preferred_answer": "帮助",
+        "accepted_answers": [],
+        "error_type": "Chức năng từ loại",
+        "explanation": "Vị trí sau 提供 cần một danh từ chỉ sự hỗ trợ; 帮助 giữ vai trò danh từ tự nhiên trong cụm 提供帮助.",
+        "distractor_analysis": {
+          "帮忙": "帮忙 thường là động từ ly hợp, không tự nhiên trong cấu trúc danh từ 提供…….",
+          "帮助": "Chính xác: danh từ mang nghĩa 'sự giúp đỡ / hỗ trợ'."
+        }
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "g2_rv1",
+        "kind": "mcq",
+        "kind_label": "Ôn ngữ cảnh mới",
+        "prompt": "学校设立了奖学金项目，为家庭困难的学生提供______。",
+        "options": ["帮忙", "帮助"],
+        "preferred_answer": "帮助",
+        "accepted_answers": [],
+        "error_type": "Chức năng từ loại",
+        "explanation": "帮助 là danh từ kết hợp tự nhiên trong cụm 提供帮助. 帮忙 thường là động từ ly hợp, không phải lựa chọn chuẩn trong kết hợp này. Nếu đổi câu thành 学校请志愿者来帮忙 thì 帮忙 mới tự nhiên vì đóng vai trò động từ.",
+        "distractor_analysis": {
+          "帮忙": "Không chuẩn trong cụm danh từ 提供…….",
+          "帮助": "Chính xác: danh từ chuẩn xác trong cụm 提供帮助."
+        }
+      },
+      {
+        "id": "g2_rv2",
+        "kind": "fill",
+        "kind_label": "Điền từ ôn tập",
+        "prompt": "我第一次来北京，人生地不熟，想请你帮个______，带我去车站。",
+        "options": ["忙", "帮助"],
+        "preferred_answer": "忙",
+        "accepted_answers": [],
+        "error_type": "Cấu trúc động từ ly hợp",
+        "explanation": "Đây là cấu trúc ly hợp cố định 帮个忙. Không thể điền 帮助 vào vị trí sau lượng từ 个 (nếu dùng 谢谢你的帮助 thì 帮助 đúng với vai trò danh từ).",
+        "distractor_analysis": {
+          "忙": "Chính xác: hoàn thành động từ ly hợp 帮个忙.",
+          "帮助": "Không thể đặt sau 帮个…… (*帮个帮助 là sai)."
+        }
+      },
+      {
+        "id": "g2_rv3",
+        "kind": "mcq",
+        "kind_label": "Ôn ngữ cảnh mới",
+        "prompt": "这项学习软件能够______学生纠正发音，并提供个性化练习。",
+        "options": ["帮忙", "帮助"],
+        "preferred_answer": "帮助",
+        "accepted_answers": [],
+        "error_type": "Cấu trúc cú pháp",
+        "explanation": "帮助 trực tiếp kết hợp với tân ngữ 学生 và động từ 纠正. *帮忙学生纠正发音 không đúng cấu trúc chuẩn.",
+        "distractor_analysis": {
+          "帮忙": "Sai cấu trúc: không đặt trực tiếp tân ngữ 学生 ngay sau 帮忙.",
+          "帮助": "Chính xác: 帮助 + 学生 + 纠正发音."
+        }
+      },
+      {
+        "id": "g2_rv4",
+        "kind": "mcq",
+        "kind_label": "Ôn ngữ cảnh tinh tế",
+        "prompt": "朋友主动来______我搬家，所以我很感谢他。",
+        "options": ["帮忙", "帮助"],
+        "preferred_answer": "帮助",
+        "accepted_answers": ["帮忙"],
+        "error_type": "Cấu trúc cú pháp",
+        "explanation": "Đáp án chuẩn ưu tiên là 帮助 vì có tân ngữ trực tiếp 我搬家. Trong giao tiếp tự nhiên thường nói 朋友主动来帮忙搬家 hoặc 朋友主动来帮助我搬家; câu có 来____我搬家 vẫn chấp nhận 帮忙 nhưng lưu ý cấu trúc chuẩn nhất là 帮助.",
+        "distractor_analysis": {
+          "帮忙": "Chấp nhận có điều kiện: sắc thái khẩu ngữ vẫn hiểu được, nhưng chuẩn cú pháp trước 我搬家 nên là 帮助 (hoặc bỏ 我 thành 来帮忙搬家).",
+          "帮助": "Đáp án ưu tiên chuẩn: 帮助 + 我 + 搬家 đúng ngữ pháp hoàn chỉnh."
+        }
+      }
+    ]
+  },
+  {
+    "slug": "jingyan-jingli",
+    "position": 3,
+    "title": "经验 – 经历",
+    "pinyin_summary": "jīngyàn · jīnglì",
+    "meaning_summary": "Kinh nghiệm tích lũy · Trải nghiệm / Trải qua",
+    "hsk_level": "HSK 3–4",
+    "focus_tag": "Trọng tâm nghĩa & từ loại",
+    "overview_note": "经验 là kiến thức/kỹ năng tích lũy có thể vận dụng (chủ yếu danh từ). 经历 là sự kiện, quá trình đã trải qua (vừa danh từ vừa động từ 'trải qua').",
+    "provenance": "Học liệu mẫu MVP · My Chinese Tutor (biên soạn từ tài liệu nhóm; chưa gắn nhãn chuyên gia kiểm duyệt độc lập).",
+    "words": [
+      {
+        "hanzi": "经验",
+        "pinyin": "jīngyàn",
+        "meaning_vi": "Kinh nghiệm; kiến thức/kỹ năng tích lũy qua thực tiễn",
+        "pos": "Chủ yếu là danh từ",
+        "nuance": "Nhấn mạnh kết quả tích lũy, năng lực rút ra và có thể vận dụng lại.",
+        "target_scope": "Năng lực nghề nghiệp, giảng dạy, kỹ năng giải quyết công việc.",
+        "structure_collocations": "积累经验、工作经验、教学经验、丰富的经验.",
+        "example_zh": "我们需要积累工作经验。",
+        "example_pinyin": "Wǒmen xūyào jīlěi gōngzuò jīngyàn.",
+        "example_vi": "Chúng ta cần tích lũy kinh nghiệm làm việc.",
+        "inappropriate_cases": "Không dùng làm động từ mang nghĩa 'trải qua' (không nói *他年轻时经验了很多困难)."
+      },
+      {
+        "hanzi": "经历",
+        "pinyin": "jīnglì",
+        "meaning_vi": "Trải nghiệm/sự việc đã trải qua; trải qua (động từ)",
+        "pos": "Danh từ & Động từ",
+        "nuance": "Nhấn mạnh chính sự kiện, quá trình hoặc hoàn cảnh cụ thể mà người đó đã trực tiếp trải qua.",
+        "target_scope": "Quá trình học tập/làm việc theo thời gian, kỷ niệm khó quên, khó khăn/thất bại đã đi qua.",
+        "structure_collocations": "经历困难、经历过挫折、难忘的经历、亲身经历、工作经历.",
+        "example_zh": "他经历了很多困难。",
+        "example_pinyin": "Tā jīnglìle hěn duō kùnnan.",
+        "example_vi": "Anh ấy đã trải qua rất nhiều khó khăn.",
+        "inappropriate_cases": "Không dùng trực tiếp khi chỉ năng lực/bài học tích lũy đi với 积累 (*积累工作经历 kém tự nhiên hơn 积累工作经验)."
+      }
+    ],
+    "diagnostic": {
+      "id": "g3_diag",
+      "prompt": "我们需要积累工作______，才能胜任这份工作。",
+      "options": ["经历", "经验"],
+      "preferred_answer": "经验",
+      "accepted_answers": [],
+      "error_type": "Kết hợp từ & trọng tâm nghĩa",
+      "why_correct": "Chọn 经验 vì kết hợp tự nhiên là 积累工作经验, nhấn mạnh tri thức và kỹ năng tích lũy để đủ năng lực đảm nhận công việc.",
+      "distractor_analysis": {
+        "经历": "Không phù hợp bằng: 经历 chỉ quá trình hoặc sự kiện từng trải qua; trong cụm 积累工作…… không diễn đạt rõ kết quả năng lực tích lũy.",
+        "经验": "Chính xác: 积累工作经验 nhấn mạnh kiến thức, kỹ năng tích lũy qua thực tiễn."
+      }
+    },
+    "context_switching": [
+      {
+        "label": "Năng lực tích lũy",
+        "change_note": "Đi với động từ 积累 (tích lũy) · Nhấn mạnh kỹ năng vận dụng",
+        "sentence_before": "我们需要积累工作______，才能胜任这份工作。",
+        "target_word": "经验",
+        "pinyin": "jīngyàn",
+        "sentence_after": "我们需要积累工作经验，才能胜任这份工作。",
+        "meaning_vi": "Chúng ta cần tích lũy kinh nghiệm làm việc mới đảm nhận tốt công việc này.",
+        "reason": "Trọng tâm là tri thức và kỹ năng tích lũy được để làm việc tốt hơn → chọn 经验."
+      },
+      {
+        "label": "Vị trí động từ",
+        "change_note": "Chức năng động từ mang nghĩa 'trải qua' (+ 了 + tân ngữ)",
+        "sentence_before": "他年轻时______了很多困难，变得更加坚强。",
+        "target_word": "经历",
+        "pinyin": "jīnglì",
+        "sentence_after": "他年轻时经历了很多困难，变得更加坚强。",
+        "meaning_vi": "Thời trẻ anh ấy đã trải qua nhiều khó khăn và trở nên mạnh mẽ hơn.",
+        "reason": "Chỗ trống là động từ đi với 了 mang nghĩa 'trải qua'; 经验 không thể làm động từ → chọn 经历."
+      },
+      {
+        "label": "Sự kiện đáng nhớ",
+        "change_note": "Đi với định ngữ 难忘的 (khó quên) · Chỉ một trải nghiệm cụ thể",
+        "sentence_before": "这次独自旅行是一次难忘的______。",
+        "target_word": "经历",
+        "pinyin": "jīnglì",
+        "sentence_after": "这次独自旅行是一次难忘的经历。",
+        "meaning_vi": "Chuyến du lịch một mình lần này là một trải nghiệm khó quên.",
+        "reason": "Nhấn mạnh bản thân chuyến đi/sự kiện đã trải qua (không phải kỹ năng nghề nghiệp) → chọn 经历."
+      }
+    ],
+    "recall_cards": [
+      {
+        "id": "g3_rc1",
+        "category": "Trọng tâm nghĩa",
+        "prompt": "Từ nào chỉ kiến thức và kỹ năng tích lũy?",
+        "answer": "经验",
+        "pinyin": "jīngyàn",
+        "explanation": "经验 nhấn mạnh kết quả tích lũy và năng lực có thể vận dụng trong học tập, công việc.",
+        "example": "丰富的教学经验 · Kinh nghiệm giảng dạy phong phú."
+      },
+      {
+        "id": "g3_rc2",
+        "category": "Từ loại",
+        "prompt": "Từ nào có thể làm động từ mang nghĩa “trải qua”？",
+        "answer": "经历",
+        "pinyin": "jīnglì",
+        "explanation": "经历 vừa là danh từ vừa là động từ (经历困难、经历过挫折). 经验 không dùng làm động từ.",
+        "example": "经历了很多困难 · Đã trải qua nhiều khó khăn."
+      },
+      {
+        "id": "g3_rc3",
+        "category": "Kết hợp từ",
+        "prompt": "Từ nào thường kết hợp với 积累 và 工作？",
+        "answer": "经验",
+        "pinyin": "jīngyàn",
+        "explanation": "积累工作经验 là collocation tự nhiên và phổ biến nhất để nói về việc trau dồi năng lực làm việc.",
+        "example": "积累工作经验 · Tích lũy kinh nghiệm làm việc."
+      }
+    ],
+    "challenge_questions": [
+      {
+        "id": "g3_ch1",
+        "kind": "mcq",
+        "kind_label": "Chọn từ phù hợp",
+        "prompt": "新入职的教师需要向老前辈学习教学______。",
+        "options": ["经验", "经历"],
+        "preferred_answer": "经验",
+        "accepted_answers": [],
+        "error_type": "Kết hợp từ & trọng tâm nghĩa",
+        "explanation": "Cụm 学习教学经验 chỉ việc học hỏi kỹ năng và bài học tích lũy trong giảng dạy (có thể vận dụng lại). Không chọn 经历 vì câu không hỏi về tiểu sử sự kiện.",
+        "distractor_analysis": {
+          "经验": "Chính xác: bài học, phương pháp và kỹ năng giảng dạy tích lũy.",
+          "经历": "Chỉ quá trình/sự kiện từng trải qua, không hợp với động từ 学习 ở đây."
+        }
+      },
+      {
+        "id": "g3_ch2",
+        "kind": "fill",
+        "kind_label": "Điền từ vào ngữ cảnh mới",
+        "prompt": "他年轻时______了很多困难，变得更加坚强。",
+        "options": ["经验", "经历"],
+        "preferred_answer": "经历",
+        "accepted_answers": [],
+        "error_type": "Chức năng từ loại",
+        "explanation": "Chỗ trống đóng vai trò động từ đi với trợ từ 了, mang nghĩa 'trải qua khó khăn'. Chỉ 经历 mới có thể dùng làm động từ.",
+        "distractor_analysis": {
+          "经验": "Sai từ loại: 经验 không thể làm động từ.",
+          "经历": "Chính xác: động từ mang nghĩa 'trải qua'."
+        }
+      },
+      {
+        "id": "g3_ch3",
+        "kind": "context_switch",
+        "kind_label": "Đảo ngữ cảnh",
+        "prompt": "这次独自旅行是一次难忘的______。",
+        "options": ["经验", "经历"],
+        "preferred_answer": "经历",
+        "accepted_answers": [],
+        "error_type": "Trọng tâm nghĩa",
+        "explanation": "Câu nhấn mạnh sự kiện chuyến đi đáng nhớ đã trực tiếp trải qua (难忘的经历), không phải kiến thức chuyên môn tích lũy.",
+        "distractor_analysis": {
+          "经验": "Không nhấn mạnh sự kiện đáng nhớ vừa đi qua.",
+          "经历": "Chính xác: chỉ sự kiện, kỷ niệm/trải nghiệm cụ thể."
+        }
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "g3_rv1",
+        "kind": "mcq",
+        "kind_label": "Ôn ngữ cảnh mở",
+        "prompt": "这份工作要求应聘者有三年以上的相关工作______。",
+        "options": ["经验", "经历"],
+        "preferred_answer": "经验",
+        "accepted_answers": ["经历"],
+        "error_type": "Kết hợp từ & sắc thái",
+        "explanation": "Nhà tuyển dụng yêu cầu năng lực/kinh nghiệm tích lũy phù hợp nên 经验 là đáp án ưu tiên. 经历 cũng có thể chấp nhận nếu nhấn mạnh số năm từng làm việc (工作经历).",
+        "distractor_analysis": {
+          "经验": "Đáp án ưu tiên: nhấn mạnh năng lực, kinh nghiệm tích lũy.",
+          "经历": "Chấp nhận được: nhấn mạnh quá trình/số năm đã làm việc trong lĩnh vực liên quan."
+        }
+      },
+      {
+        "id": "g3_rv2",
+        "kind": "fill",
+        "kind_label": "Điền từ ôn tập",
+        "prompt": "他年轻时______过很多挫折，后来变得更加成熟。",
+        "options": ["经验", "经历"],
+        "preferred_answer": "经历",
+        "accepted_answers": [],
+        "error_type": "Chức năng từ loại",
+        "explanation": "经历 là động từ đi với trợ từ 过 mang nghĩa 'từng trải qua'. 经验 không thể dùng làm động từ trong cấu trúc này.",
+        "distractor_analysis": {
+          "经验": "Sai từ loại: không dùng *经验过很多挫折.",
+          "经历": "Chính xác: động từ mang nghĩa 'từng trải qua nhiều trắc trở'."
+        }
+      },
+      {
+        "id": "g3_rv3",
+        "kind": "mcq",
+        "kind_label": "Ôn ngữ cảnh mở",
+        "prompt": "简历中应清楚写明你的教育背景和工作______。",
+        "options": ["经验", "经历"],
+        "preferred_answer": "经历",
+        "accepted_answers": ["经验"],
+        "error_type": "Kết hợp từ & sắc thái",
+        "explanation": "工作经历 là đáp án ưu tiên khi mục CV yêu cầu liệt kê quá trình, vị trí và thời gian từng làm việc. 工作经验 vẫn chấp nhận được nếu nhấn mạnh kỹ năng/kiến thức tích lũy.",
+        "distractor_analysis": {
+          "经验": "Chấp nhận được nếu mục CV nhấn mạnh kỹ năng và thành tựu tích lũy.",
+          "经历": "Đáp án ưu tiên: liệt kê quá trình, vị trí công tác trong hồ sơ ứng tuyển."
+        }
+      }
+    ]
+  },
+  {
+    "slug": "bianhua-gaibian",
+    "position": 4,
+    "title": "变化 – 改变",
+    "pinyin_summary": "biànhuà · gǎibiàn",
+    "meaning_summary": "Biến đổi (trạng thái) · Thay đổi (chủ động)",
+    "hsk_level": "HSK 3–4",
+    "focus_tag": "Nội động/danh từ vs. ngoại động từ",
+    "overview_note": "变化 mô tả sự biến đổi/trạng thái thay đổi của sự vật (danh từ hoặc nội động từ). 改变 là ngoại động từ chỉ hành động chủ động tác động làm đối tượng khác đi.",
+    "provenance": "Học liệu mẫu MVP · My Chinese Tutor (biên soạn từ tài liệu nhóm; chưa gắn nhãn chuyên gia kiểm duyệt độc lập).",
+    "words": [
+      {
+        "hanzi": "变化",
+        "pinyin": "biànhuà",
+        "meaning_vi": "Biến đổi, sự thay đổi (trạng thái hoặc quá trình)",
+        "pos": "Danh từ / Nội động từ",
+        "nuance": "Khách quan, mô tả sự vật tự biến đổi hoặc kết quả biến đổi theo thời gian.",
+        "target_scope": "Thời tiết, diện mạo thành phố, tình hình kinh tế, thái độ biểu hiện ra bên ngoài.",
+        "structure_collocations": "发生变化、天气变化很大、有明显的变化、很大的变化.",
+        "example_zh": "天气变化很大。",
+        "example_pinyin": "Tiānqì biànhuà hěn dà.",
+        "example_vi": "Thời tiết thay đổi nhiều.",
+        "inappropriate_cases": "Không trực tiếp mang tân ngữ theo cấu trúc ngoại động từ (không nói *变化自己的决定, *变化计划)."
+      },
+      {
+        "hanzi": "改变",
+        "pinyin": "gǎibiàn",
+        "meaning_vi": "Thay đổi, làm thay đổi (có chủ ý/tác động)",
+        "pos": "Ngoại động từ (chủ yếu)",
+        "nuance": "Chủ động, nhấn mạnh tác nhân/chủ thể làm cho một đối tượng trở nên khác đi.",
+        "target_scope": "Kế hoạch, quyết định, phương pháp học, suy nghĩ, nhân sinh quan.",
+        "structure_collocations": "改变计划、改变决定、改变想法、改变学习方法、彻底改变.",
+        "example_zh": "我想改变学习方法。",
+        "example_pinyin": "Wǒ xiǎng gǎibiàn xuéxí fāngfǎ.",
+        "example_vi": "Tôi muốn thay đổi phương pháp học.",
+        "inappropriate_cases": "Không dùng thay 变化 trong kết hợp cố định 发生很大的…… (*发生很大的改变 không tự nhiên trong văn cảnh mô tả trạng thái tự biến đổi bằng 变化)."
+      }
+    ],
+    "diagnostic": {
+      "id": "g4_diag",
+      "prompt": "经过几年的发展，家乡发生了很大的______。",
+      "options": ["改变", "变化"],
+      "preferred_answer": "变化",
+      "accepted_answers": [],
+      "error_type": "Kết hợp từ & cú pháp",
+      "why_correct": "Chọn 变化 vì đây là kết hợp chuẩn 发生很大的变化, mô tả sự biến đổi khách quan của quê hương sau nhiều năm phát triển.",
+      "distractor_analysis": {
+        "改变": "Không phù hợp nhất: câu không nêu chủ thể chủ động tác động lên một tân ngữ cụ thể; 发生很大的变化 là kết hợp tự nhiên nhất khi mô tả trạng thái biến đổi.",
+        "变化": "Chính xác: danh từ đi với 发生 để mô tả sự biến đổi ở trạng thái/sự vật."
+      }
+    },
+    "context_switching": [
+      {
+        "label": "Trạng thái tự biến đổi",
+        "change_note": "Cấu trúc: 发生很大的 + Danh từ (biến đổi theo thời gian)",
+        "sentence_before": "近几年，这个城市发生了很大的______。",
+        "target_word": "变化",
+        "pinyin": "biànhuà",
+        "sentence_after": "近几年，这个城市发生了很大的变化。",
+        "meaning_vi": "Mấy năm gần đây, thành phố này đã có sự thay đổi rất lớn.",
+        "reason": "Khi mô tả tình hình tự phát triển, biến đổi theo thời gian sau 发生了很大的, dùng 变化."
+      },
+      {
+        "label": "Hành động điều chỉnh",
+        "change_note": "Có chủ thể (公司) + ngoại động từ + tân ngữ (原来的计划)",
+        "sentence_before": "公司决定______原来的计划。",
+        "target_word": "改变",
+        "pinyin": "gǎibiàn",
+        "sentence_after": "公司决定改变原来的计划。",
+        "meaning_vi": "Công ty quyết định thay đổi kế hoạch ban đầu.",
+        "reason": "Có chủ thể chủ động tác động lên tân ngữ 原来的计划 → bắt buộc dùng 改变."
+      },
+      {
+        "label": "Tác động lên nhận thức",
+        "change_note": "Chủ thể (这本书) tác động làm đổi tân ngữ (我的想法)",
+        "sentence_before": "这本书______了我的想法，让我重新认识这个问题。",
+        "target_word": "改变",
+        "pinyin": "gǎibiàn",
+        "sentence_after": "这本书改变了我的想法，让我重新认识这个问题。",
+        "meaning_vi": "Cuốn sách này đã làm thay đổi suy nghĩ của tôi, giúp tôi nhìn nhận lại vấn đề.",
+        "reason": "Ngoại động từ chi phối trực tiếp tân ngữ 我的想法 → chỉ 改变 mới dùng đúng ngữ pháp."
+      }
+    ],
+    "recall_cards": [
+      {
+        "id": "g4_rc1",
+        "category": "Kết hợp từ",
+        "prompt": "Từ nào thường kết hợp với 发生 trong cụm 发生变化？",
+        "answer": "变化",
+        "pinyin": "biànhuà",
+        "explanation": "发生变化 là kết hợp rất phổ biến để diễn tả sự biến đổi ở trạng thái/sự vật.",
+        "example": "家乡发生了很大的变化 · Quê hương đã thay đổi rất nhiều."
+      },
+      {
+        "id": "g4_rc2",
+        "category": "Cấu trúc ngoại động từ",
+        "prompt": "Từ nào có thể trực tiếp đi với tân ngữ 计划？",
+        "answer": "改变",
+        "pinyin": "gǎibiàn",
+        "explanation": "改变 là ngoại động từ nhận tân ngữ trực tiếp: 改变计划、改变决定、改变想法.",
+        "example": "改变原来的计划 · Thay đổi kế hoạch ban đầu."
+      },
+      {
+        "id": "g4_rc3",
+        "category": "Ngữ cảnh mô tả trạng thái",
+        "prompt": "Khi mô tả trạng thái thời tiết biến đổi, từ nào thường được dùng？",
+        "answer": "变化",
+        "pinyin": "biànhuà",
+        "explanation": "Thời tiết tự biến đổi nên dùng nội động từ/danh từ 变化 (天气变化很大).",
+        "example": "天气变化很大 · Thời tiết thay đổi thất thường/nhiều."
+      }
+    ],
+    "challenge_questions": [
+      {
+        "id": "g4_ch1",
+        "kind": "mcq",
+        "kind_label": "Chọn từ phù hợp",
+        "prompt": "近年来，城市公共交通条件有了明显的______。",
+        "options": ["改变", "变化"],
+        "preferred_answer": "变化",
+        "accepted_answers": [],
+        "error_type": "Kết hợp từ & cú pháp",
+        "explanation": "Cụm 有了明显的变化 mô tả trạng thái/kết quả biến đổi theo thời gian của điều kiện giao thông.",
+        "distractor_analysis": {
+          "改变": "Không tự nhiên bằng 变化 khi đứng sau 有了明显的 để chỉ trạng thái khách quan.",
+          "变化": "Chính xác: 有了明显的变化 là kết hợp chuẩn xác."
+        }
+      },
+      {
+        "id": "g4_ch2",
+        "kind": "fill",
+        "kind_label": "Điền từ vào ngữ cảnh mới",
+        "prompt": "我不想______自己的决定，请再给我一点时间。",
+        "options": ["变化", "改变"],
+        "preferred_answer": "改变",
+        "accepted_answers": [],
+        "error_type": "Cấu trúc ngoại động từ",
+        "explanation": "Chỗ trống cần ngoại động từ trực tiếp chi phối tân ngữ 自己的决定. 变化 không nhận tân ngữ trực tiếp (*变化自己的决定 là sai).",
+        "distractor_analysis": {
+          "变化": "Sai ngữ pháp: không dùng *变化自己的决定.",
+          "改变": "Chính xác: ngoại động từ đi trực tiếp với tân ngữ 自己的决定."
+        }
+      },
+      {
+        "id": "g4_ch3",
+        "kind": "context_switch",
+        "kind_label": "Đảo ngữ cảnh",
+        "prompt": "这本书______了我的想法，让我重新认识这个问题。",
+        "options": ["变化", "改变"],
+        "preferred_answer": "改变",
+        "accepted_answers": [],
+        "error_type": "Cấu trúc ngoại động từ",
+        "explanation": "Có chủ thể 这本书 tác động trực tiếp làm thay đổi tân ngữ 我的想法 nên dùng 改变.",
+        "distractor_analysis": {
+          "变化": "Không dùng ngoại động từ với tân ngữ 我的想法.",
+          "改变": "Chính xác: 改变 + 了 + 我的想法."
+        }
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "g4_rv1",
+        "kind": "mcq",
+        "kind_label": "Ôn ngữ cảnh mới",
+        "prompt": "为了按时完成项目，我们必须______原来的计划。",
+        "options": ["变化", "改变"],
+        "preferred_answer": "改变",
+        "accepted_answers": [],
+        "error_type": "Cấu trúc ngoại động từ",
+        "explanation": "Có tân ngữ 原来的计划, diễn đạt hành động chủ động điều chỉnh. 变化 không trực tiếp nhận tân ngữ này.",
+        "distractor_analysis": {
+          "变化": "Sai cú pháp: 变化 không nhận tân ngữ 原来的计划.",
+          "改变": "Chính xác: 改变原来的计划."
+        }
+      },
+      {
+        "id": "g4_rv2",
+        "kind": "fill",
+        "kind_label": "Điền từ ôn tập",
+        "prompt": "随着经济的发展，农村的面貌发生了很大的______。",
+        "options": ["变化", "改变"],
+        "preferred_answer": "变化",
+        "accepted_answers": [],
+        "error_type": "Kết hợp từ & cú pháp",
+        "explanation": "Kết hợp 发生了很大的变化 mô tả trạng thái biến đổi. 改变 không phù hợp tự nhiên ở vị trí danh từ sau lượng từ 很大的 nếu không đổi cấu trúc.",
+        "distractor_analysis": {
+          "变化": "Chính xác: 发生了很大的变化.",
+          "改变": "Không phải kết hợp chuẩn ở vị trí mô tả biến đổi diện mạo này."
+        }
+      },
+      {
+        "id": "g4_rv3",
+        "kind": "mcq",
+        "kind_label": "Ôn ngữ cảnh mới",
+        "prompt": "这次重要的经历彻底______了他的人生观。",
+        "options": ["变化", "改变"],
+        "preferred_answer": "改变",
+        "accepted_answers": [],
+        "error_type": "Cấu trúc ngoại động từ",
+        "explanation": "Động từ có tân ngữ 他的人生观, diễn đạt tác động làm thay đổi hoàn toàn. 变化 không dùng ngoại động theo cấu trúc này.",
+        "distractor_analysis": {
+          "变化": "Sai cú pháp: không dùng *变化了他的人生观.",
+          "改变": "Chính xác: 彻底改变了他的人生观."
+        }
+      }
+    ]
+  },
+  {
+    "slug": "liaojie-lijie",
+    "position": 5,
+    "title": "了解 – 理解",
+    "pinyin_summary": "liǎojiě · lǐjiě",
+    "meaning_summary": "Tìm hiểu thông tin · Thấu hiểu / Lĩnh hội",
+    "hsk_level": "HSK 3–4",
+    "focus_tag": "Vùng nghĩa giao nhau & trọng tâm nhận thức",
+    "overview_note": "Hai từ có vùng nghĩa giao nhau ('biết/hiểu'), vì vậy cần phân biệt theo trọng tâm: 了解 thiên về thu thập dữ kiện/tình hình nền, còn 理解 thiên về lĩnh hội lý do, hàm ý và thấu cảm cảm xúc.",
+    "provenance": "Học liệu mẫu MVP · My Chinese Tutor (biên soạn từ tài liệu nhóm; chưa gắn nhãn chuyên gia kiểm duyệt độc lập).",
+    "words": [
+      {
+        "hanzi": "了解",
+        "pinyin": "liǎojiě",
+        "meaning_vi": "Tìm hiểu, nắm được thông tin, tình hình, đặc điểm; biết rõ",
+        "pos": "Động từ",
+        "nuance": "Thiên về mức độ nắm bắt dữ kiện khách quan, thông tin bề mặt hoặc tình hình thực tế.",
+        "target_scope": "Thị trường, nhu cầu khách hàng, độ tuổi, bối cảnh sự việc, tình hình chung.",
+        "structure_collocations": "了解情况、了解市场、了解客户需求、了解背景.",
+        "example_zh": "我想了解市场情况。",
+        "example_pinyin": "Wǒ xiǎng liǎojiě shìchǎng qíngkuàng.",
+        "example_vi": "Tôi muốn tìm hiểu tình hình thị trường.",
+        "inappropriate_cases": "Sắc thái đồng cảm yếu hơn 理解; kém tự nhiên khi nói về việc lĩnh hội hàm ý sâu xa của văn bản (*了解深层含义)."
+      },
+      {
+        "hanzi": "理解",
+        "pinyin": "lǐjiě",
+        "meaning_vi": "Hiểu ý nghĩa, nguyên nhân, logic; thấu hiểu quan điểm/cảm xúc",
+        "pos": "Động từ / Danh từ",
+        "nuance": "Sâu sắc hơn, nhấn mạnh năng lực phân tích, lĩnh hội hàm ý hoặc đặt mình vào cảm xúc người khác.",
+        "target_scope": "Hàm ý sâu xa, nguyên nhân/logic (为什么), tâm trạng, cảm xúc, quan điểm.",
+        "structure_collocations": "理解含义、理解原因、理解心情、理解感受.",
+        "example_zh": "我能理解你的心情。",
+        "example_pinyin": "Wǒ néng lǐjiě nǐ de xīnqíng.",
+        "example_vi": "Tôi có thể thấu hiểu tâm trạng của bạn.",
+        "inappropriate_cases": "Không tự nhiên khi dùng với dữ liệu mô tả thuần túy cần thu thập như tuổi tác hay tần suất mua (*理解年龄, *理解购买频率)."
+      }
+    ],
+    "diagnostic": {
+      "id": "g5_diag",
+      "prompt": "为了制定营销方案，我想通过调查______目标客户的消费习惯和市场情况。",
+      "options": ["理解", "了解"],
+      "preferred_answer": "了解",
+      "accepted_answers": [],
+      "error_type": "Trọng tâm nhận thức",
+      "why_correct": "Chọn 了解 (ưu tiên) vì phương pháp 通过调查 hướng đến việc thu thập dữ kiện, nắm bắt tình hình thực tế về thị trường và thói quen tiêu dùng.",
+      "distractor_analysis": {
+        "理解": "Không phải lựa chọn ưu tiên: 理解 thiên về giải thích động cơ hoặc lĩnh hội ý nghĩa sâu, kém trực tiếp hơn khi nhấn mạnh điều tra, thu thập thông tin.",
+        "了解": "Chính xác: nắm bắt dữ kiện khách quan và tình hình thị trường thông qua khảo sát."
+      }
+    },
+    "context_switching": [
+      {
+        "label": "Thu thập thông tin nền",
+        "change_note": "Mục tiêu: nắm bối cảnh & thông tin cơ bản của văn bản",
+        "sentence_before": "我想先______这篇文章的背景和作者的基本情况。",
+        "target_word": "了解",
+        "pinyin": "liǎojiě",
+        "sentence_after": "我想先了解这篇文章的背景和作者的基本情况。",
+        "meaning_vi": "Tôi muốn tìm hiểu bối cảnh của bài viết này và thông tin cơ bản về tác giả trước.",
+        "reason": "Khi mục tiêu là nắm bắt dữ kiện nền (背景、基本情况), 了解 là lựa chọn phù hợp."
+      },
+      {
+        "label": "Thấu cảm cảm xúc",
+        "change_note": "Đối tượng: tâm trạng & hoàn cảnh người khác · Trọng tâm: đồng cảm",
+        "sentence_before": "虽然我不同意他的决定，但我能______他当时的心情和处境。",
+        "target_word": "理解",
+        "pinyin": "lǐjiě",
+        "sentence_after": "虽然我不同意他的决定，但我能理解他当时的心情和处境。",
+        "meaning_vi": "Tuy không đồng ý với quyết định của anh ấy, nhưng tôi có thể thấu hiểu tâm trạng và hoàn cảnh lúc đó.",
+        "reason": "Nhấn mạnh sự đồng cảm và đặt mình vào hoàn cảnh người khác → ưu tiên 理解."
+      },
+      {
+        "label": "Giải thích động cơ sâu",
+        "change_note": "Chuyển từ 'thu thập thói quen' sang 'lý giải vì sao (为什么)'",
+        "sentence_before": "我想更深入地______消费者为什么会选择这个品牌。",
+        "target_word": "理解",
+        "pinyin": "lǐjiě",
+        "sentence_after": "我想更深入地理解消费者为什么会选择这个品牌。",
+        "meaning_vi": "Tôi muốn hiểu sâu hơn lý do vì sao người tiêu dùng lại chọn thương hiệu này.",
+        "reason": "Khi trọng tâm chuyển sang giải thích lý do/động cơ sâu xa (深入地……为什么), 理解 phù hợp nhất."
+      }
+    ],
+    "recall_cards": [
+      {
+        "id": "g5_rc1",
+        "category": "Thu thập dữ kiện",
+        "prompt": "Khi muốn thu thập thông tin về một thị trường, từ nào thường được ưu tiên?",
+        "answer": "了解",
+        "pinyin": "liǎojiě",
+        "explanation": "了解 nhấn mạnh việc tìm hiểu, nắm bắt thông tin, dữ kiện và tình hình thực tế.",
+        "example": "了解市场情况 · Tìm hiểu tình hình thị trường."
+      },
+      {
+        "id": "g5_rc2",
+        "category": "Đồng cảm & cảm xúc",
+        "prompt": "Khi muốn diễn tả sự thấu hiểu cảm xúc của người khác, từ nào phù hợp hơn?",
+        "answer": "理解",
+        "pinyin": "lǐjiě",
+        "explanation": "理解 thể hiện rõ sắc thái thấu cảm, đặt mình vào tâm trạng/hoàn cảnh người khác.",
+        "example": "我能理解你的心情 · Tôi có thể thấu hiểu tâm trạng của bạn."
+      },
+      {
+        "id": "g5_rc3",
+        "category": "Lĩnh hội hàm ý",
+        "prompt": "Khi nói về việc lĩnh hội hàm ý sâu xa của một bài viết, từ nào thường được dùng?",
+        "answer": "理解",
+        "pinyin": "lǐjiě",
+        "explanation": "理解 thiên về khả năng lĩnh hội ý nghĩa, logic và tầng nghĩa sâu xa của văn bản.",
+        "example": "理解作者的深层含义 · Hiểu hàm ý sâu xa của tác giả."
+      }
+    ],
+    "challenge_questions": [
+      {
+        "id": "g5_ch1",
+        "kind": "mcq",
+        "kind_label": "Chọn từ phù hợp nhất",
+        "prompt": "去新城市实习之前，我先上网______当地的交通和租房情况。",
+        "options": ["了解", "理解"],
+        "preferred_answer": "了解",
+        "accepted_answers": ["理解"],
+        "error_type": "Trọng tâm nhận thức",
+        "explanation": "Tìm hiểu thông tin về giao thông và thuê nhà là thu thập dữ kiện thực tế nên 了解 là đáp án ưu tiên. 理解 không sai hoàn toàn về ngữ pháp nhưng không nhấn mạnh việc tra cứu thông tin nền.",
+        "distractor_analysis": {
+          "了解": "Đáp án ưu tiên: tra cứu, nắm bắt thông tin/tình hình thực tế.",
+          "理解": "Chấp nhận yếu nếu nhấn mạnh hiểu cơ chế, nhưng kém tự nhiên cho tình hình giao thông/thuê nhà."
+        }
+      },
+      {
+        "id": "g5_ch2",
+        "kind": "fill",
+        "kind_label": "Điền từ vào ngữ cảnh mới",
+        "prompt": "虽然我不同意他的决定，但我能______他当时的心情和处境。",
+        "options": ["了解", "理解"],
+        "preferred_answer": "理解",
+        "accepted_answers": ["了解"],
+        "error_type": "Đồng cảm & cảm xúc",
+        "explanation": "理解 là đáp án ưu tiên vì nhấn mạnh sự thấu hiểu cảm xúc và hoàn cảnh của người khác. 了解 vẫn có thể chấp nhận nếu chỉ mang ý nắm được/biết về tâm trạng đó nhưng sắc thái đồng cảm nhẹ hơn.",
+        "distractor_analysis": {
+          "了解": "Chấp nhận được ở nghĩa biết/nắm thông tin nhưng thiếu sắc thái đồng cảm.",
+          "理解": "Đáp án ưu tiên: thể hiện sự thấu cảm sâu sắc."
+        }
+      },
+      {
+        "id": "g5_ch3",
+        "kind": "context_switch",
+        "kind_label": "Đảo ngữ cảnh",
+        "prompt": "读完这篇文章后，我终于______了作者想表达的深层含义。",
+        "options": ["了解", "理解"],
+        "preferred_answer": "理解",
+        "accepted_answers": [],
+        "error_type": "Lĩnh hội hàm ý",
+        "explanation": "Tân ngữ là 深层含义 (hàm ý sâu xa), đòi hỏi lĩnh hội và phân tích ý nghĩa văn bản nên 理解 là lựa chọn chuẩn xác.",
+        "distractor_analysis": {
+          "了解": "了解 chỉ hợp khi nói nắm thông tin nền của bài viết, không tự nhiên với 深层含义.",
+          "理解": "Chính xác: lĩnh hội tầng nghĩa sâu xa tác giả muốn truyền đạt."
+        }
+      }
+    ],
+    "review_questions": [
+      {
+        "id": "g5_rv1",
+        "kind": "mcq",
+        "kind_label": "Ôn ngữ cảnh mở",
+        "prompt": "为了判断是否进入这个市场，我们需要先______当地的消费水平、人口结构和竞争情况。",
+        "options": ["了解", "理解"],
+        "preferred_answer": "了解",
+        "accepted_answers": ["理解"],
+        "error_type": "Trọng tâm nhận thức",
+        "explanation": "Câu yêu cầu thu thập dữ liệu thị trường nên 了解 là đáp án chuẩn ưu tiên. 理解当地情况 không sai ngữ pháp, nhưng thiên về phân tích, lý giải ý nghĩa của tình hình hơn là bước thu thập dữ kiện.",
+        "distractor_analysis": {
+          "了解": "Đáp án ưu tiên: thu thập dữ kiện thị trường ban đầu.",
+          "理解": "Chấp nhận được nếu nhấn mạnh phân tích, lý giải sâu các dữ kiện."
+        }
+      },
+      {
+        "id": "g5_rv2",
+        "kind": "mcq",
+        "kind_label": "Ôn ngữ cảnh mở",
+        "prompt": "谢谢你能够______我的感受。",
+        "options": ["了解", "理解"],
+        "preferred_answer": "理解",
+        "accepted_answers": ["了解"],
+        "error_type": "Đồng cảm & cảm xúc",
+        "explanation": "理解我的感受 là đáp án ưu tiên vì thể hiện sự thấu cảm. 了解我的感受 vẫn có thể chấp nhận khi mang nghĩa đối phương đã nắm/biết được cảm nhận nhưng sắc thái đồng cảm yếu hơn.",
+        "distractor_analysis": {
+          "了解": "Chấp nhận được ở nghĩa biết/nắm được cảm nhận, nhưng ít tính đồng cảm hơn.",
+          "理解": "Đáp án ưu tiên: thể hiện sự thấu hiểu và đồng cảm rõ rệt."
+        }
+      },
+      {
+        "id": "g5_rv3",
+        "kind": "mcq",
+        "kind_label": "Ôn ngữ cảnh mở",
+        "prompt": "通过访谈，我们希望______客户为什么不满意，而不只是收集他们提出的问题。",
+        "options": ["了解", "理解"],
+        "preferred_answer": "理解",
+        "accepted_answers": ["了解"],
+        "error_type": "Lĩnh hội nguyên nhân",
+        "explanation": "Cụm 为什么不满意 đặt trọng tâm vào lý do và cách lý giải nên 理解 phù hợp hơn. 了解客户为什么不满意 vẫn tự nhiên trong ngữ cảnh nghiên cứu khám phá nên được chấp nhận có điều kiện.",
+        "distractor_analysis": {
+          "了解": "Chấp nhận được nếu hiểu theo nghĩa tìm hiểu nguyên nhân ban đầu.",
+          "理解": "Đáp án ưu tiên: lý giải sâu nguyên nhân vì sao khách hàng không hài lòng."
+        }
+      },
+      {
+        "id": "g5_rv4",
+        "kind": "fill",
+        "kind_label": "Điền từ ôn tập",
+        "prompt": "我想通过调查______客户的基本需求、年龄和购买频率。",
+        "options": ["了解", "理解"],
+        "preferred_answer": "了解",
+        "accepted_answers": [],
+        "error_type": "Kết hợp từ & dữ liệu mô tả",
+        "explanation": "Các thành tố 年龄 (tuổi tác) và 购买频率 (tần suất mua) là dữ liệu mô tả cần thu thập, nên 了解 rõ ràng và tự nhiên hơn hẳn. *理解年龄 là cách diễn đạt không tự nhiên.",
+        "distractor_analysis": {
+          "了解": "Chính xác: thu thập các dữ liệu mô tả như nhu cầu cơ bản, độ tuổi và tần suất mua.",
+          "理解": "Không tự nhiên khi kết hợp trực tiếp với 年龄 và 购买频率."
+        }
+      }
+    ]
+  }
+]

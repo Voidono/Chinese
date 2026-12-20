@@ -2,7 +2,9 @@ import os
 import sqlite3
 from pathlib import Path
 
-DATA_DIR = Path(os.getenv('DATA_DIR', './data')).resolve()
+ROOT_DIR = Path(__file__).resolve().parent.parent
+_raw_data_dir = Path(os.getenv('DATA_DIR', './data'))
+DATA_DIR = (_raw_data_dir if _raw_data_dir.is_absolute() else (ROOT_DIR / _raw_data_dir)).resolve()
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 DB_PATH = DATA_DIR / 'tutor.sqlite3'
 UPLOAD_DIR = DATA_DIR / 'uploads'
@@ -112,4 +114,7 @@ def init_db():
         seed_hsk1(db)
         from .hsk234_seed import seed_hsk234
         seed_hsk234(db)
+        db.executescript(Path(__file__).with_name("context_contrast_schema.sql").read_text(encoding="utf-8"))
+        from .context_contrast import seed_context_contrast
+        seed_context_contrast(db)
         db.commit()

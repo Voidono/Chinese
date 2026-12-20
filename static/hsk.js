@@ -4,7 +4,10 @@ const hskUi={lesson:null,tab:'vocabulary',page:1,quizAnswered:{},quizResults:{},
 const HSK_SUBTITLES=['Sơ cấp 1','Sơ cấp 2','Trung cấp 1','Trung cấp 2'];
 function hskRoute(){return /^#hsk(?:\/([1-4])(?:\/([1-9]\d*))?)?$/.exec(location.hash)}
 window.addEventListener('hashchange',()=>{
-  if(state.user && state.learningPath?.onboarding_completed)navigate(hskRoute()?'hsk':'dashboard');
+  if(!state.user || !state.learningPath?.onboarding_completed)return;
+  if(hskRoute())navigate('hsk');
+  else if(typeof ccRoute==='function' && ccRoute())navigate('context-contrast');
+  else navigate('dashboard');
 });
 function hskLink(hash,label){return `<a class="btn btn-outline" href="#hsk${hash}">${e(label)}</a>`}
 function hskPct(total,completed){return total?Math.round(100*completed/total):0}

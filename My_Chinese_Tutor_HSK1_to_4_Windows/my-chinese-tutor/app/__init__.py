@@ -1,1 +1,0 @@
-"""My Chinese Tutor backend."""

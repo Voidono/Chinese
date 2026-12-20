@@ -10,7 +10,8 @@ from typing import Optional, Literal
 
 from dotenv import load_dotenv
 ROOT=Path(__file__).resolve().parent.parent
-load_dotenv(ROOT/'.env')
+if os.getenv('SKIP_DOTENV', '').strip() != '1':
+    load_dotenv(ROOT/'.env')
 from fastapi import FastAPI, File, UploadFile, Request, Depends, HTTPException, Query
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -19,16 +20,29 @@ from starlette.middleware.sessions import SessionMiddleware
 from .db import connect, init_db, UPLOAD_DIR
 from .auth import hash_password, verify_password, require_user, check_csrf, login_session
 from .extraction import extract, ALLOWED
-from .ai import enabled, MODEL, analyze_document, generate_lesson, tutor_reply, grade_free_answer
+from .ai import enabled, ai_status_snapshot, test_connection, analyze_document, generate_lesson, tutor_reply, grade_free_answer
 from .demo import seed_sample
 from .specialized_demo import seed_specialized, MODULES
 
 app=FastAPI(title='My Chinese Tutor',version='3.1.0',docs_url='/developer/docs',redoc_url=None)
 _secret=os.getenv('SESSION_SECRET') or secrets.token_urlsafe(48)
 app.add_middleware(SessionMiddleware,secret_key=_secret,https_only=os.getenv('COOKIE_SECURE','false').lower()=='true',same_site='lax',max_age=60*60*24*14)
+
+@app.middleware('http')
+async def no_stale_frontend_cache(request: Request, call_next):
+    response = await call_next(request)
+    p = request.url.path
+    if p == '/' or p.startswith('/static/') and (p.endswith('.js') or p.endswith('.css') or p.endswith('.html')):
+        response.headers['Cache-Control'] = 'no-cache, no-store, must-revalidate'
+        response.headers['Pragma'] = 'no-cache'
+        response.headers['Expires'] = '0'
+    return response
+
 app.mount('/static',StaticFiles(directory=ROOT/'static'),name='static')
 from .hsk import router as hsk_router
 app.include_router(hsk_router)
+from .context_contrast import router as context_contrast_router
+app.include_router(context_contrast_router)
 init_db()
 
 class AuthData(BaseModel):
@@ -124,7 +138,18 @@ def home(): return FileResponse(ROOT/'static'/'index.html')
 
 @app.get('/api/config')
 def config():
-    return {'ai_enabled':enabled(),'model':MODEL if enabled() else None,'max_upload_mb':int(os.getenv('MAX_UPLOAD_MB','15')),'supported_types':sorted(ALLOWED),'app_name':'My Chinese Tutor'}
+    snap=ai_status_snapshot()
+    return {
+        **snap,
+        'max_upload_mb':int(os.getenv('MAX_UPLOAD_MB','15')),
+        'supported_types':sorted(ALLOWED),
+        'app_name':'My Chinese Tutor',
+    }
+
+@app.post('/api/ai/test')
+def test_ai_connection(uid:int=Depends(require_user),_=Depends(check_csrf)):
+    snap=test_connection()
+    return {'ok':bool(snap.get('ai_verified')),**snap}
 
 @app.post('/api/auth/register')
 def register(payload:AuthData, request:Request):
@@ -173,6 +198,7 @@ def path_status(db, uid, user=None):
             'foundation_document_id':did,'foundation_lessons':lessons,
             'foundation_completed':mastered,'foundation_total':4,
             'foundation_finished':foundation_finished,'can_personalize':can_personalize,
+            'can_upload':True,
             'recommended_lesson_id':next((x['id'] for x in lessons if x['status']!='completed'),lessons[0]['id'] if lessons else None)}
 
 @app.get('/api/learning-path')
@@ -232,9 +258,6 @@ def list_docs(uid:int=Depends(require_user)):
 
 @app.post('/api/documents/upload')
 async def upload(file:UploadFile=File(...),uid:int=Depends(require_user),_=Depends(check_csrf)):
-    with connect() as db:
-        if not path_status(db,uid)['can_personalize']:
-            raise HTTPException(403,'Học từ lộ trình nền tảng trước; hoặc chủ động mở lộ trình cá nhân hóa trong Cài đặt.')
     name=Path(file.filename or '').name[:180]
     ext=Path(name).suffix.lower()
     if ext not in ALLOWED:raise HTTPException(415,'Chỉ hỗ trợ PDF, DOCX, PPTX, TXT, JPG, PNG.')
@@ -248,14 +271,23 @@ async def upload(file:UploadFile=File(...),uid:int=Depends(require_user),_=Depen
                 if size>size_max: raise HTTPException(413,f'Tệp vượt quá {size_max//(1024*1024)} MB.')
                 out.write(chunk)
         if not size:raise HTTPException(422,'Tệp rỗng.')
-        try: pages=extract(target,ext)
+        try: pages=extract(target,ext,use_multimodal=True)
         except Exception as exc:
             raise HTTPException(422,f'Không đọc được tài liệu: {str(exc)[:180]}')
         chars=sum(len(p['text']) for p in pages)
+        used_vision=any(p.get('method')=='gemini_vision' for p in pages)
+        note=(
+            'Nội dung đã trích xuất. Cần cấu hình API AI để phân tích thành lộ trình.'
+            if not enabled()
+            else (
+                'Đã trích xuất đa phương thức bằng Gemini Vision (hỗ trợ PDF scan/ảnh). Sẵn sàng tạo lộ trình học bằng AI.'
+                if used_vision
+                else 'Sẵn sàng tạo lộ trình học bằng AI.'
+            )
+        )
         with connect() as db:
             c=db.execute('INSERT INTO documents(user_id,filename,title,ext,size,stored_path,status,page_count,extracted_chars,analysis_note) VALUES (?,?,?,?,?,?,\'extracted\',?,?,?)',
-                         (uid,name,Path(name).stem,ext,size,str(target),len(pages),chars,
-                          'Nội dung đã trích xuất. Cần cấu hình API AI để phân tích thành lộ trình.' if not enabled() else 'Sẵn sàng tạo lộ trình học bằng AI.'))
+                         (uid,name,Path(name).stem,ext,size,str(target),len(pages),chars,note))
             did=c.lastrowid
             db.executemany('INSERT INTO document_pages(doc_id,page_number,content,extraction_method) VALUES (?,?,?,?)',[(did,p['page'],p['text'],p['method']) for p in pages])
             db.commit()
@@ -278,8 +310,6 @@ def sample(uid:int=Depends(require_user),_=Depends(check_csrf)):
 def specialized_sample(topic:str,uid:int=Depends(require_user),_=Depends(check_csrf)):
     if topic not in MODULES:raise HTTPException(404,'Chuyên ngành không có trong bộ demo.')
     with connect() as db:
-        if not path_status(db,uid)['can_personalize']:
-            raise HTTPException(403,'Chỉ mở bộ học thử chuyên ngành sau khi chọn lộ trình cá nhân hóa.')
         did,existing=seed_specialized(db,uid,topic)
     return {'document_id':did,'existing':existing,'topic':topic}
 
@@ -304,8 +334,6 @@ def analyze(did:int,uid:int=Depends(require_user),_=Depends(check_csrf)):
     with connect() as db:
         doc=own_doc(db,uid,did)
         if doc['is_demo']:raise HTTPException(409,'Tài liệu học thử đã có lộ trình.')
-        if not path_status(db,uid)['can_personalize']:
-            raise HTTPException(403,'Cần hoàn thành lộ trình nền tảng hoặc chọn lộ trình cá nhân hóa.')
         if db.execute('SELECT count(*) FROM lessons WHERE doc_id=?',(did,)).fetchone()[0]:
             raise HTTPException(409,'Tài liệu đã có lộ trình. Không tự động ghi đè tiến độ.')
         pages=pages_for(db,did)

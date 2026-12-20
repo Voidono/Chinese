@@ -142,11 +142,16 @@ def test_existing_database_migration_and_personal_library_regression(tmp_path, m
     conn.close()
 
     monkeypatch.setenv("DATA_DIR", str(test_data))
+    monkeypatch.setenv("SKIP_DOTENV", "1")
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("AI_PROVIDER", raising=False)
     import app.db
+    import app.ai
     import app.main
 
     importlib.reload(app.db)
+    importlib.reload(app.ai)
     importlib.reload(app.main)
 
     conn2 = sqlite3.connect(str(test_data / "tutor.sqlite3"))

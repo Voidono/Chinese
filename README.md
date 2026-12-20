@@ -34,7 +34,7 @@ bash run_mac_linux.sh
 
 ## 2) Cơ chế hai lộ trình theo nhận xét cố vấn (v2)
 
-**Lộ trình A — Foundation Path:** Sau khi đăng ký, người học mới được dẫn tới **4 bài ngữ âm tự soạn đã tích hợp**. Mỗi bài tách thành 7 phần không đổ cả chương lên màn hình. Bài 1 bổ sung **thí nghiệm phát âm** qua Web Speech API của trình duyệt (zh-CN; phụ thuộc giọng tiếng Trung sẵn có trên thiết bị) và sơ đồ tương tác phân tích âm tiết. Người mới **chưa thể tải giáo trình cá nhân qua API** cho tới khi hoàn thành cả 4 bài hoặc chủ động xác nhận đổi lộ trình.
+**Lộ trình A — Foundation Path:** Sau khi đăng ký, người học mới có thể chọn theo gợi ý **4 bài ngữ âm tự soạn** làm nền tảng tùy chọn (tách thành 7 phần + thí nghiệm phát âm Web Speech API zh-CN + sơ đồ âm tiết). **Tính năng tự tải giáo trình cá nhân trong "Thư viện của tôi" được mở ngay sau khi đăng nhập**, không bắt buộc phải hoàn thành 4 bài này trước.
 
 **Lộ trình B — Personalized Path:** Người học có kinh nghiệm làm 3 câu xác định trình độ do máy chủ chấm; đạt 2/3 được mở tải tài liệu cá nhân. Bản v2 có thêm 2 bài mẫu chuyên ngành do nhóm tự biên soạn (thương mại: 询盘与报价; kỹ thuật: 设备与维护), có thể học và làm bài **khi chưa có API key**. Người học cũng có thể tự mở đường học này trong Cài đặt sau một hộp thoại xác nhận. **Đánh giá đầu vào này chỉ là bộ lọc UX sơ bộ, không phải phép đo năng lực HSK chuẩn hóa.**
 
@@ -42,26 +42,65 @@ bash run_mac_linux.sh
 
 **Giới hạn trung thực:** “Lộ trình cố định” hiện mới có bốn bài về ngữ âm, **chưa phải khóa HSK 1 hoàn chỉnh** và chưa có hệ thống nhận xét giọng nói của người học. Phần thương mại/kỹ thuật hiện có mỗi hướng một bài mẫu tự soạn, ngoài ra có cơ chế nạp tài liệu và AI sinh bài khi có API key; **chưa có khóa học chuyên ngành đầy đủ**. Nội dung ngữ âm mẫu cần được giảng viên thẩm định trước khi quảng bá rộng rãi.
 
-## 3) Bật AI thực tế
+## 3) Bật AI thực tế (Gemini Free Tier & OpenAI dự phòng)
 
 Mở file `.env` (nếu chưa có, sao chép từ `.env.example`):
 
+### Cấu hình mặc định với Gemini API (Google AI Studio Free Tier)
+
 ```env
-OPENAI_API_KEY=sk-your-own-key
-OPENAI_MODEL=gpt-4.1-mini
+AI_PROVIDER=gemini
+GEMINI_API_KEY=your-gemini-api-key
+GEMINI_MODEL=gemini-3.5-flash
+GEMINI_FALLBACK_MODEL=gemini-3.5-flash-lite
+GEMINI_MULTIMODAL_OCR=true
+GEMINI_MAX_VISION_PAGES=12
+GEMINI_ALLOW_PAID_MODELS=false
+
 SESSION_SECRET=generate-a-long-random-secret
 DATA_DIR=./data
 OCR_LANG=chi_sim+eng+vie
 ```
 
-- Lấy API key từ **nền tảng API OpenAI** của chính bạn. API sử dụng tính phí độc lập với gói ChatGPT; đừng đưa key vào giao diện trình duyệt hoặc commit vào Git.
-- Tạo `SESSION_SECRET` bằng `python -c "import secrets;print(secrets.token_urlsafe(48))"` và **giữ cố định** qua các lần khởi động (nếu không, phiên đăng nhập sẽ phải tạo lại sau khi restart).
-- **Khởi động lại máy chủ** để thay đổi có hiệu lực. Có API key trong `.env` chỉ cho biết hệ thống **đã có cấu hình**, không chứng minh lời gọi API đang thành công; cần chạy kiểm thử riêng với key của bạn.
-- Chọn **Thư viện → tải file → mở tài liệu → Tạo lộ trình bằng AI → chọn bài → Soạn bài học từ tài liệu**.
-- Sau khi tạo bài học, mục **Gia sư AI** sẽ hỗ trợ 7 chế độ hỏi đáp, đối chiếu với trang nguồn và phân biệt phần giải thích bổ sung.
-- API key chưa được đặt: máy chủ trả HTTP 503 rõ ràng cho các thao tác cần LLM; hệ thống không đưa ra câu trả lời “AI giả”.
+* Khi `AI_PROVIDER=gemini`, hệ thống sử dụng SDK `google-genai` và `GEMINI_API_KEY`, **không yêu cầu `OPENAI_API_KEY`**.
+* **Kiểm soát chi phí Free Tier:** Hệ thống chỉ cho phép các mô hình Flash / Flash-Lite đủ điều kiện Free Tier khi `GEMINI_ALLOW_PAID_MODELS=false`, không tự bật thanh toán, không retry liên tục, và **không tự động chuyển sang mô hình trả phí hay sang OpenAI** khi Gemini hết hạn mức (`429`) hoặc bị từ chối quyền (`403`).
 
-**Lưu ý nguồn:** Lộ trình có thể phân tích theo các *trích đoạn đại diện* nếu tài liệu rất dài; hệ thống ghi phạm vi phân tích. Khi sinh bài, hệ thống lấy nội dung trang/phần liên quan và xác minh các trích dẫn nguyên văn trong khối nội dung đó. Nội dung tự suy diễn/giải thích không được coi là trích từ giáo trình. AI vẫn có thể mắc lỗi, hãy đối chiếu các nội dung quan trọng với sách gốc.
+### Hướng dẫn kiểm tra Gemini Free Tier
+
+1. Tạo `GEMINI_API_KEY` tại **Google AI Studio** (`https://aistudio.google.com`) trên một project có bật Free Tier và dán vào `.env`.
+2. Tạo `SESSION_SECRET` bằng `python -c "import secrets;print(secrets.token_urlsafe(48))"` và **giữ cố định** qua các lần khởi động.
+3. **Khởi động lại máy chủ** để `.env` mới có hiệu lực. Lưu ý: có API key trong `.env` chỉ cho biết hệ thống **đã cấu hình key (`configured_unverified`)**, chưa chứng minh lời gọi AI đã thành công.
+4. Đăng nhập vào web → mở mục **Cài đặt** → nhìn 2 dòng trạng thái tách biệt (**Cấu hình API key** và **Kiểm tra kết nối thực tế**) → bấm nút **✦ Kiểm tra kết nối AI** (`POST /api/ai/test`) để gửi một yêu cầu kiểm tra tối thiểu.
+5. Nếu thành công, trạng thái chuyển sang **Kết nối thành công**; ngược lại hệ thống hiển thị rõ mã trạng thái (`Hết hạn mức Free Tier` hoặc `Project chưa có Free Tier`).
+
+### Giải thích lỗi `403 PERMISSION_DENIED` (Project chưa có Free Tier)
+
+* Nếu khi kiểm tra kết nối hoặc chạy AI gặp thông báo:
+  `403 PERMISSION_DENIED: The Gemini API free tier is not available for this project`
+  điều đó có nghĩa là **API key vẫn xác thực được với Google (`models.list()` chạy được)**, nhưng **Google Cloud / AI Studio project gắn với key đó chưa được cấp hạn mức Free Tier cho `generateContent`**.
+* **Cách xử lý:**
+  1. Truy cập Google AI Studio (`https://aistudio.google.com`), tạo một project/API key mới trên tài khoản/khu vực có hỗ trợ Free Tier (hoặc kiểm tra lại quyền Free Tier của project hiện tại).
+  2. Thay `GEMINI_API_KEY` mới vào `.env` (không bao giờ chia sẻ key hoặc đưa vào frontend/Git).
+  3. Khởi động lại máy chủ và bấm lại **✦ Kiểm tra kết nối AI** trong **Cài đặt**.
+* Nếu gặp **`429 RESOURCE_EXHAUSTED` (hết hạn mức Free Tier):** Hệ thống thử tối đa 1 lần sang `GEMINI_FALLBACK_MODEL` nếu hợp lệ Free Tier, sau đó dừng và báo lỗi `429` rõ ràng để tránh tiêu hao hoặc phát sinh chi phí.
+
+### Chuyển sang OpenAI làm provider dự phòng (tùy chọn)
+
+Nếu muốn dùng OpenAI thay vì Gemini, bạn **chủ động** sửa `.env`:
+
+```env
+AI_PROVIDER=openai
+OPENAI_API_KEY=sk-your-own-key
+OPENAI_MODEL=gpt-4.1-mini
+```
+
+### Sử dụng các tính năng AI trong ứng dụng
+
+* Chọn **Thư viện → tải file → mở tài liệu → Tạo lộ trình bằng AI → chọn bài → Soạn bài học từ tài liệu**.
+* Sau khi tạo bài học, mục **Gia sư AI** hỗ trợ 7 chế độ hỏi đáp, đối chiếu với trang nguồn và phân biệt phần giải thích bổ sung.
+* API key chưa được đặt: máy chủ trả HTTP 503 rõ ràng cho các thao tác cần LLM; hệ thống không đưa ra câu trả lời “AI giả”.
+
+**Lưu ý nguồn & bản phân phối sạch:** Lộ trình có thể phân tích theo các *trích đoạn đại diện* nếu tài liệu rất dài; hệ thống ghi phạm vi phân tích. Khi sinh bài, hệ thống lấy nội dung trang/phần liên quan và xác minh các trích dẫn nguyên văn trong khối nội dung đó. Bản ZIP phân phối sạch không chứa database người dùng hay file `.env` cá nhân: ở lần khởi động đầu tiên, ứng dụng tự tạo mới `./data/tutor.sqlite3` và nạp sẵn đầy đủ **58 bài học HSK 1–4** từ các tệp seed.
 
 ## 4) OCR cho ảnh, tài liệu scan
 
@@ -103,8 +142,8 @@ my-chinese-tutor/
 │   ├── main.py          # FastAPI routes: auth, docs, AI, quiz, SRS, progress
 │   ├── auth.py          # Argon2 password hashes, signed cookie sessions + CSRF
 │   ├── db.py            # SQLite schema, account ownership
-│   ├── extraction.py    # PDF/DOCX/PPTX/TXT/Image + Tesseract OCR
-│   ├── ai.py            # OpenAI API prompts, document-grounded roadmap/lessons/chat
+│   ├── extraction.py    # PDF/DOCX/PPTX/TXT/Image + Gemini Vision multimodal & Tesseract OCR fallback
+│   ├── ai.py            # Gemini (google-genai) & OpenAI optional fallback, Free Tier guard, prompts
 │   └── demo.py          # Bộ bài học minh họa *tự soạn*, không từ giáo trình
 ├── static/
 │   ├── index.html       # SPA entry point
@@ -151,8 +190,8 @@ Tính năng chưa có trong MVP: SSO/OAuth, upload DOC định dạng cũ, annot
 4. Chuyển sang **Phần 05** để xem nội dung cần hiểu/cần thuộc, rồi **Phần 06** để bắt đầu kiểm tra.
 5. Chọn một đáp án sai; hệ thống giải thích nguyên nhân và hiển thị đáp án **sau khi nộp**.
 6. Mở **Tiến độ** và **Flashcards** để thấy trạng thái thật lưu trong SQLite.
-7. Sang **Thư viện**: ô tải file đang khóa để bảo vệ người mới. Vào **Cài đặt** → chủ động xác nhận sang lộ trình cá nhân hóa. Quay lại Thư viện, thử bài mẫu **Thương mại** và **Kỹ thuật** trước khi nạp tài liệu mới.
-8. Quay lại **Thư viện** → tải PDF/DOCX/PPTX/TXT/ảnh mẫu → xem trích xuất. Nếu không có API key, nút phân tích AI bị tắt và báo nguyên nhân minh bạch.
+7. Sang **Thư viện của tôi**: khu vực **"Tải giáo trình của bạn"** (`+ Thêm tài liệu`) đã mở sẵn ngay sau khi đăng nhập cho mọi định dạng PDF, DOCX, PPTX, TXT, JPG/PNG. Bộ **"Học thử: Ngữ âm tiếng Trung"** và hai bài mẫu chuyên ngành vẫn sẵn sàng như học liệu tùy chọn.
+8. Tải PDF/DOCX/PPTX/TXT/ảnh mẫu → xem trích xuất → bấm **Tạo lộ trình bằng AI** (Gemini) → **Soạn bài học từ tài liệu** và hỏi **Gia sư AI**. Nếu chưa có API key, nút phân tích AI bị tắt và báo nguyên nhân minh bạch.
 
 **Thông tin kỹ thuật/khẳng định cần giữ trong buổi bảo vệ:** Những gì đã kiểm thử là hành vi API và các bộ kiểm thử tự động. Bản phát triển trong môi trường này chưa kiểm thử thực tế các giọng TTS hoặc lời gọi AI có tính phí. Đây là một bản prototype tương tác chạy máy cá nhân, không phải website công khai có hạ tầng production.
 

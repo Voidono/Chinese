@@ -9,10 +9,15 @@ from fastapi.testclient import TestClient
 @pytest.fixture()
 def client(tmp_path, monkeypatch):
     monkeypatch.setenv('DATA_DIR',str(tmp_path/'data'))
+    monkeypatch.setenv('SKIP_DOTENV','1')
     monkeypatch.delenv('OPENAI_API_KEY',raising=False)
+    monkeypatch.delenv('GEMINI_API_KEY',raising=False)
+    monkeypatch.delenv('AI_PROVIDER',raising=False)
     import app.db
+    import app.ai
     import app.main
     importlib.reload(app.db)
+    importlib.reload(app.ai)
     importlib.reload(app.main)
     with TestClient(app.main.app) as client:
         yield client, app.main
@@ -104,10 +109,11 @@ def test_beginner_onboarding_and_diagnostic_track(client):
     c,_=client
     hdr=signup(c,'beginner@example.edu')
     first=c.get('/api/learning-path').json()
-    assert first['onboarding_completed'] is False and first['can_personalize'] is False
+    assert first['onboarding_completed'] is False and first['can_upload'] is True
     r=c.post('/api/onboarding',headers=hdr,json={'prior_experience':'new','chinese_level':'Mới bắt đầu'})
     assert r.status_code==200 and r.json()['path']['track']=='foundation'
-    assert c.post('/api/documents/upload',headers=hdr,files={'file':('test.txt',b'abc','text/plain')}).status_code==403
+    # Beginners can upload documents immediately after login without finishing 4 lessons.
+    assert c.post('/api/documents/upload',headers=hdr,files={'file':('test.txt',b'abc','text/plain')}).status_code==200
     sample=c.post('/api/documents/sample',headers=hdr).json()['document_id']
     path=c.get('/api/learning-path').json()
     assert path['foundation_document_id']==sample and len(path['foundation_lessons'])==4
@@ -141,9 +147,6 @@ def test_repeated_answer_does_not_falsify_mastery(client):
 def test_two_specialized_lectures_are_real_offline_content(client):
     c,_=client
     hdr=signup(c,'specialist@example.edu')
-    r=c.post('/api/documents/specialized/business',headers=hdr)
-    assert r.status_code==403
-    c.post('/api/learning-path/switch',headers=hdr,json={'track':'personalized','acknowledge_override':True})
     for topic,required in [('business','询盘'),('technical','设备')]:
         r=c.post(f'/api/documents/specialized/{topic}',headers=hdr)
         assert r.status_code==200,r.text
