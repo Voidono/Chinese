@@ -4,11 +4,7 @@ services:
     runtime: docker
     # Note: Persistent disks require at least the 'starter' plan on Render.
     # For temporary testing on 'free', change plan to 'free' and remove the 'disk' block.
-    plan: starter
-    disk:
-      name: tutor-data
-      mountPath: /data
-      sizeGB: 1
+    plan: free
     envVars:
       - key: DATA_DIR
         value: /data
